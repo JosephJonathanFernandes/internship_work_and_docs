@@ -1,0 +1,199 @@
+% \begin{center}
+% \section{\textbf{Details of the Work Including Work Programme Carried Out \& Result}}
+% %\addcontentsline{toc}{section}{Details of the Work Including Work Programme Carried Out \& Result}
+% \end{center}
+
+% \subsection{Phase 1: Android Training}
+%     \begin{enumerate}
+%         \item \textbf{Android Architecture} \newline
+%         During phase 1 of the internship, various concepts of Android and Android development were explored. The following is an overview of the concepts implemented.
+%         \begin{center}
+%              \includegraphics[width=150mm]{img/arc.png}\\[.5cm]
+%         \end{center}
+%         The main components of android architecture are following: -
+%         \begin{enumerate}
+%             \item \textbf{Applications:}
+%                 \begin{itemize}
+%                     \item This top layer includes user-installed applications like games, productivity tools, and social media. The Applications layer is the highest level in the Android architecture's software stack. It is the user-facing part of the operating system and includes all the applications that users interact with on their Android devices.
+%                     \item This layer is where users access and use various software applications, ranging from core system apps like the home screen, contacts, and camera to third-party apps obtained from sources such as the Google Play Store.
+%                     \item Applications run within their own processes, isolated from one another for security and stability. 
+%                     \item Android applications, both pre-installed and third-party, operate within a controlled runtime environment provided by the Android operating system. This runtime environment ensures that apps are isolated from each other, enhancing security and stability.
+%                     \item The Android runtime environment manages the execution of applications, handling tasks such as memory management, process scheduling, and resource allocation. This isolation also prevents one misbehaving app from causing the entire system to crash.
+%                 \end{itemize}
+%             \item \textbf{Application Framework:}
+%                 \begin{itemize}
+%                     \item The application framework provides essential services and APIs (Application Programming Interfaces) for app development. Within this layer, developers find a set of pre-built classes, libraries, and APIs that are instrumental in creating feature-rich Android apps. These classes provide the necessary building blocks for various functions, making it easier to develop applications.
+%                     \item It includes services for managing activities, intents, notifications, and various system components.
+%                     \item Developers build their apps using these pre-defined frameworks. The services offered by the Application Framework are indispensable for developers when building and maintaining Android apps. They abstract complex functionality and provide a structured approach to app development.
+%                     \item By leveraging these services, developers can focus on implementing app-specific features and functionalities rather than reinventing the wheel for common tasks. This streamlines the development process, improves code consistency, and enhances the overall quality of Android applications.
+%                 \end{itemize}
+%             \item \textbf{Android Runtime:}
+%                 \begin{itemize}
+%                     \item Android Runtime (ART) is responsible for executing application code. 
+%                     \item It is a crucial component of the Android operating system responsible for running Android applications. It is situated above the Linux Kernel and plays a pivotal role in the execution of application code.
+%                     \item When a user launches an Android app, ART is responsible for loading and executing the app's code, managing its runtime environment, and ensuring that it runs smoothly. It provides the runtime environment where apps operate. 
+%                     \item ART converts the app's bytecode into native machine code for better performance. ART means, before running an app, ART compiles the app's bytecode (typically in the form of DEX files) into native machine code specific to the device's architecture. This compiled code is stored in an optimized format called an ELF (Executable and Linkable Format) file.
+%                     \item It replaced the older Dalvik Virtual Machine (DVM) in newer Android versions.
+%                 \end{itemize}
+%             \item \textbf{Platform Libraries:}
+%                 \begin{itemize}
+%                     \item Platform Libraries encompass various libraries that offer reusable code components for developers. Platform Libraries are a critical part of the Android architecture, situated between the Application Framework and the Android Runtime. They are a collection of pre-built libraries that provide developers with reusable code components to speed up app development.
+%                     \item These libraries serve as building blocks that developers can integrate into their applications, saving them time and effort by avoiding the need to write complex code from scratch for common tasks.
+%                     \item These libraries cover a wide range of functionalities, including graphics rendering, database access, network communication, and more.
+%                     \item Developers leverage these libraries to simplify and accelerate app development. By providing pre-built and tested components, these libraries enable developers to focus on the core functionality and unique features of their applications.
+%                     \item Developers can access these libraries through well-documented APIs, which means they don't need to reinvent the wheel for common tasks. This not only saves time but also enhances the quality and consistency of Android applications.
+%                 \end{itemize}
+%             \item \textbf{Linux Kernel:}
+%                 \begin{itemize}
+%                     \item The Linux Kernel forms the core of the Android operating system. It serves as the bedrock upon which the entire Android operating system is built. It provides the essential infrastructure and services necessary for the functioning of Android devices.
+%                     \item The Linux Kernel acts as the central component of the Android operating system, responsible for managing and mediating interactions between the hardware components of the device and the software applications running on it.
+%                     \item When an application needs to access hardware resources like the display, camera, Bluetooth, audio, or memory, it communicates with the Linux Kernel, which in turn facilitates these interactions in a controlled and efficient manner.Android relies on Linux's robustness, stability, and multitasking capabilities as its foundation.
+%                     \item The Kernel provides a crucial layer of abstraction between the hardware and software components of the device. This abstraction shields application developers from the intricacies of hardware access.
+%                     \item It offers a standardized interface that applications can use to access hardware resources. This abstraction layer simplifies application development and ensures compatibility across a wide range of Android devices.
+%                 \end{itemize}
+%         \end{enumerate}
+        
+%         \item \textbf{Application Components}
+%             \begin{enumerate}
+%                 \item \textbf{Activities} \newline
+%                 An activity represents a single screen with a user interface,in-short Activity performs actions on the screen. For example, an email application might have one activity that shows a list of new emails, another activity to compose an email, and another activity for reading emails. If an application has more than one activity, then one of them should be marked as the activity that is presented when the application is launched.
+%                 \item \textbf{Services} \newline
+%                 A service is a component that runs in the background to perform long-running operations. For example, a service might play music in the background while the user is in a different application, or it might fetch data over the network without blocking user interaction with an activity.
+%                 \item \textbf{Broadcast Receivers} \newline
+%                 Broadcast Receivers simply respond to broadcast messages from other applications or from the system. For example, applications can also initiate broadcasts to let other applications know that some data has been downloaded to the device and is available for them to use, so this is broadcast receiver who will intercept this communication and will initiate appropriate action.
+%                 \item \textbf{Content Providers} \newline
+%                 A content provider component supplies data from one application to others on request. Such requests are handled by the methods of the ContentResolver class. The data may be stored in the file system, the database or somewhere else entirely.
+%             \end{enumerate}
+
+%         \item \textbf{JetPack Compose} \newline
+%         Jetpack Compose is a modern toolkit for building native Android UI. Jetpack Compose simplifies and accelerates UI development on Android with less code, powerful tools, and intuitive Kotlin APIs.
+%             \begin{enumerate}
+%                 \item \textbf{Composable functions}\newline
+%                 Jetpack Compose is built around composable functions. These functions let you define your app's UI programmatically by describing how it should look and providing data dependencies, rather than focusing on the process of the UI's construction (initializing an element, attaching it to a parent, etc.). To create a composable function, just add the @Composable annotation to the function name.
+%                 \item \textbf{Layouts}\newline
+%                 UI elements are hierarchical, with elements contained in other elements. In Compose, you build a UI hierarchy by calling composable functions from other composable functions.
+%                 \item \textbf{Material Design}
+%                 Compose is built to support Material Design principles. Many of its UI elements implement Material Design out of the box.
+%             \end{enumerate}
+        
+%         \item \textbf{Model – View – ViewModel Architecture} \newline
+%         \begin{center}
+%              \includegraphics[width=100mm]{img/mvvm-arch.png}\\[.5cm]
+%         \end{center}
+%         The android architecture includes a component called ViewModel. The parts of the Android architecture that are used to create stable, spick-and-span, and scalable apps. Some classes for managing UI elements and data persistence are held in the components of the Android architecture. The ViewModel class was created with lifecycle consideration in mind to store and manage UI-related data. Even when the configuration changes, such as when the screen rotates, ViewModel classes are utilized to hold the data. \newline
+%         One of the most important classes in the Android Jetpack Architecture Component that provides data support for UI components is ViewModel. Its main function is to store and handle UI-related data. \newline
+%         Additionally, its primary purpose is to keep data's integrity while enabling data access during configuration changes such screen rotations. Any type of setting update on Android devices tends to cause the application's entire activity to be recreated. If the data was not properly saved and recovered from the activity that was deleted, it would be lost. It is advisable to keep all UI data in the ViewModel compared to an activity to avoid these problems.
+%         \textbf{Advantages of MVVM Architecture}
+%         \begin{enumerate}
+%             \item Aids in data management during configuration changes:
+%                 \begin{itemize}
+%                     \item Handling configuration changes, such as screen rotations or shifts in device orientation, is one of the major issues in developing Android apps. When these things happen, the Android framework kills the Activity or Fragment and recreates it, which could result in data loss and a bad user experience.
+%                     \item This problem is well addressed with ViewModel. It gives programmers the ability to handle and store UI-related data in a way that endures configuration changes. The ViewModel instance linked to an Activity or Fragment remains when it is regenerated, protecting the data.
+%                     \item By using this feature, users can flip their smartphone from portrait to landscape mode without losing their existing state or data. It improves the usability and general stability.
+%                 \end{itemize}
+%             \item Reduce UI bugs and crashes
+%                 \begin{itemize}
+%                     \item ViewModel is essential for enhancing the stability and dependability of Android applications. It minimizes the probability of introducing problems and crashes by separating the UI-related data and logic from the UI components like Activities and Fragments.
+%                     \item The separation of concerns is observed by developers that use the ViewModel approach. Because of this distinction, the ViewModel takes care of data management and business logic while the UI components concentrate on showing data and interactions between users. The codebase is made cleaner and easier to maintain as a result.
+%                     \item Because data is less likely to be inconsistent or unexpected, bugs and crashes are less frequent. ViewModel components can be extensively evaluated by developers, making it simpler to spot and address issues before they affect the user.
+%                 \end{itemize}
+%             \item Best Practices
+%                 \begin{itemize}
+%                     \item By encouraging a distinct separation of concerns, MVVM makes testing, maintaining, and reading code simpler. The "Model" in MVVM, that consists of an app's data and business logic, is represented by the view model. This division improves the modularity and reuse of the code.
+%                     \item Using ViewModel also promotes test-driven development (TDD) methods. To guarantee that ViewModels are proper, developers can create unit tests for them, enhancing overall code quality and lessening the possibility of regressions.
+%                     \item In addition, ViewModel promotes a cleaner, more structured codebase. Activities and Fragments become leaner and more concentrated on showing the user interface because of the UI-related data and logic being contained in ViewModels.
+%                 \end{itemize}
+%         \end{enumerate}
+%         \item \textbf{Dependency Injection}\newline
+%         Dependency Injection (DI) is a design pattern and a software development technique used to achieve the inversion of control (IoC) principle in object-oriented programming. It is a technique for controlling object dependencies and allowing the development of more tested, manageable, and modular code. Instead of building dependencies into an object from scratch, DI involves giving them from the outside. An explanation of Dependency Injection is provided below:
+%         \begin{enumerate}
+%             \item IoC: Inversion of Control
+%                 \begin{itemize}
+%                     \item IoC, the basic idea behind DI, refers to the inversion or transfer of control over the genesis and management of object dependencies from the object itself to an external entity.
+%                     \item In conventional programming, dependencies are frequently created directly by objects, which results in tightly connected and less maintainable code.
+%                 \end{itemize}
+%             \item Separation of Concerns:
+%                 \begin{itemize}
+%                     \item By separating the generation and management of dependencies from the main business logic of an application, DI encourages the division of concerns.
+%                     \item This division enhances the modularity of the code, making it simpler to comprehend, maintain, and extend.
+%                 \end{itemize}
+%             \item Dependencies as Parameters\
+%                 \begin{itemize}
+%                     \item Dependencies are introduced to an object in DI through its constructor, methods, or properties (constructor injection, method injection, and property injection).
+%                     \item Dependencies are "injected" into the object from the outside rather than being created by or under the control of the object.
+%                 \end{itemize}
+%             \item Flexibility and Testability
+%                 \begin{itemize}
+%                     \item Because DI enables you to change an object's behavior by supplying several implementations of its dependencies, it increases the flexibility of your code.
+%                     \item Additionally, it improves testability because you can simply replace actual dependencies during unit testing with mock objects or stubs
+%                 \end{itemize}
+%             \item Reduced Coupling
+%                 \begin{itemize}
+%                     \item Reduced coupling between classes is one of DI's main advantages. Classes become more autonomous and have the ability to be extended or modified without affecting other areas of the codebase.
+%                     \item This supports SOLID design's "Single Responsibility Principle" and "Open-Closed Principle."
+%                 \end{itemize}
+%         \end{enumerate}
+        
+%     \end{enumerate}
+
+% \subsection{Phase 2: Bluetooth Connectivity Application }
+%     \subsection*{Problem Statement}
+%     Create a Kotlin, Compose, MVVM, DI based repository with two modules: "app" for UI and user experience, and "Bluetooth" for Bluetooth functionality. The app module communicates with the Bluetooth module internally to achieve following actions.
+%         \begin{itemize}
+%             \item It should be able to enable/disable bluetooth
+%             \item It should be able to discover all the bluetooth device nearby
+%             \item It should show icon according to device capability, like headset/mobile
+%             \item It can initiate pairing with any of those device
+%             \item It could be discoverable to nearby devices 
+%             \item It can accept pairing request from other devices
+%             \item It should show all paired devices 
+%             \item It should be able to delete the paired device
+%             \item It should be able to change BT device name
+%         \end{itemize}
+%     \subsection*{Project Overview}
+%         \begin{itemize}
+%             \item Bluetooth technology is ubiquitous in today's world, from wireless headphones to cars systems. Our project caters to the need for a robust Bluetooth management solution.
+%             \item The use of MVVM architecture and Dependency Injection ensures scalability and maintainability, making it a valuable resource for developers.
+%         \end{itemize}
+        
+%     \subsection*{Prerequisites}
+%     Before getting started, ensure you have the following prerequisites:
+%         \begin{itemize}
+%             \item Android Studio installed.
+%             \item A compatible Android device or emulator for testing.
+%             \item Internet connectivity for fetching news articles and enabling voice commands.
+%         \end{itemize}
+        
+%     \subsection*{Setup and Configuration}
+%         \begin{itemize}
+%             \item Clone the repository \url{https://github.com/Rahul2115/Bluetooth_JetPackCompose_MVVM.git}
+%             \item Open the project in Android Studio.
+%             \item Build and run the app on your Android device or emulator.
+
+%         \end{itemize}
+             
+%     \subsection*{Setup and Configuration}
+%         \begin{itemize}
+%             \item app: This folder contains the main Android application code.
+%             \item app/java/com/example/Bluetooth2nd: This sub folder maintains the Kotlin source code for UI.
+%             \item app/src/main/res: This sub folder maintains the android resources such as drawable, arrays, colors, layouts, and styles.
+%             \item bluetoothModule/java/com/example/bluetoothmodule: This sub folder maintains the Kotlin source code for bluetooth functionality.
+%             \item app/build.gradle: This file is the gradle configuration for the app module.
+%             \item build.gradle:  This file is the project-level Gradle configuration.
+%             \item gradle/wrapper: This contains the Gradle wrapper files.
+%         \end{itemize}
+    
+%     \subsection*{Technologies and Tools Used:}
+%         \begin{enumerate}
+%             \item Technologies
+%                 \begin{itemize}
+%                     \item Kotlin - Kotlin is the primary programming language used for developing the Android News App. It is a modern, concise, and highly expressive language that is officially supported for Android app development. Kotlin offers a range of features that enhance developer productivity and code readability.
+%                     \item JetPack Compose - It plays a crucial role in defining the layout and structure of the app's user interface.
+%                 \end{itemize}
+%             \item Tools
+%                 \begin{itemize}
+%                     \item Android Studio - Android Studio is the primary integrated development environment (IDE) used for building the Android News App. It offers a comprehensive set of tools and resources specifically tailored for Android app development. Android Studio provides features such as code editing, debugging, testing, and emulator support, making it the go-to platform for creating robust and efficient Android applications.
+%                     \item Git - Git is a version control system used for tracking changes and collaborating on the development of the Android News App. It enables multiple developers to work on the project simultaneously, managing code revisions, and ensuring code integrity.
+%                 \end{itemize}
+%         \end{enumerate}
+% \newpage

@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+% \documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[myheadings]{fullpage}
+\DeclareUnicodeCharacter{0301}{\hspace{-1ex}\'{ }}
+% Package for headers 
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[style=authoryear,backend=biber]{biblatex}
+\usepackage{url}
+\usepackage{xcolor}
+\definecolor{blacktitle}{rgb}{0,0,0} 
+
+
+% For figures and stuff
+\usepackage{graphicx, wrapfig, subcaption, setspace, booktabs}
+\usepackage[T1]{fontenc}
+
+% Change for different font sizes and families
+\usepackage[font=small, labelfont=bf]{caption}
+\usepackage{fourier}
+\usepackage[protrusion=true, expansion=true]{microtype}
+
+% Maths
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage[colorinlistoftodos]{todonotes}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+
+% Bibliography
+\usepackage{biblatex}
+\addbibresource{references.bib}
+
+%% Language and font encodings
+\usepackage[english]{babel}
+\usepackage{csquotes}
+\usepackage{listings}
+
+
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+\onehalfspacing
+\setcounter{tocdepth}{5}
+\setcounter{secnumdepth}{5}
+
+%% Sets page size and margins
+\usepackage[a4paper,top=2cm,bottom=1.5cm,left=2cm,right=2cm,marginparwidth=1.5cm]{geometry}
+
+\usepackage{svg}
+\usepackage{graphicx}
+
+\pagestyle{fancy}
+\fancyhf{}
+
+% Header and footer information
+\setlength\headheight{15pt}
+\fancyhead[L]{202111819} 
+\fancyhead[R]{Deeptej Premanand Dhauskar}
+\fancyfoot[R]{\thepage}
+\setlength {\marginparwidth }{2cm}
+
+
+\begin{document}
+% \author{Deeptej Dhauskar}
+
+%\thispagestyle{empty} % No page number on the cover page
+
+\pagenumbering{gobble}
+\include{1 Coverpage}
+
+\tableofcontents
+
+\pagenumbering{arabic}
+\include{2 Declaration}
+\include{3 Acknowledgement}	 
+\include{4 Brief overview}
+\include{5 Introduction}
+\include{6 Industry overview}
+\include{7 ReviewOfTheWorkDone}
+\include{8 DetailsOfWork}
+\include{9 Difficulties Faced}
+\include{10 Conclusion}
+\include{11 DailyDiary}
+\include{12 References}
+\include{13 Copy Of Internship Certificate}
+
+\end{document}

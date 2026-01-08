@@ -1,0 +1,453 @@
+\begin{center}
+\section{\textbf{DETAILS OF THE WORK CARRIED OUT AND RESULTS}}
+\end{center}
+
+\subsection{Introduction}
+My internship work at Visteon was carried out in two phases with each phase having its own set of deliverables. 
+\begin{itemize}
+    \item \textbf{Phase-1:}
+    This phase involved learning Kotlin, the recommended language for modern Android app development, followed by learning Jetpack Compose, which is Android’s recommended modern toolkit for building native UI along with the android architecture and automated testing tools such as JUnit, MockK and Mockito.
+    
+    \item \textbf{Phase-2:}
+    This phase involved putting all that I've learnt to practical use by developing a fully fledged Recipe Android Application which I titled 'Hungr'. The app boasts the recommended android app development practices such as seperation of concerns and recommended UI practices. The app also includes features such as filtering based on categories, adding recipes to a favorites section for easy access later, a dedicated section for recipes marked as favorite and the ability to switch categories and search for recipes using voice commands.During this phase, I was also assigned to a live project for a Visteon client, where my task was to enhance the robustness of the development process by increasing code coverage.
+\end{itemize}
+
+
+
+\subsection{Android Architecture and Jetpack Compose Concepts}
+
+\subsubsection{Android Architecture}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[height=11cm]{architecture.png}
+    \caption{Android Architecture}
+    \label{Fig 7.1: Android Architecture}
+\end{figure}
+\newpage
+
+\begin{itemize}
+    \item \textbf{Applications}
+    \begin{itemize}
+        \item This top layer includes user-installed applications like games, productivity tools, and social media. The Applications layer is the highest level in the Android architecture's software stack. 
+        \item It is the user-facing part of the operating system and includes all the applications that users interact with on their Android devices.
+        \item This layer is where users access and use various software applications, ranging from core system apps like the home screen, contacts, and camera to third-party apps obtained from sources such as the Google Play Store.
+        \item Applications run within their own processes, isolated from one another for security and stability.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{Application Framework}
+    \begin{itemize}
+        \item The application framework provides essential services and API's (Application Programming Interfaces) for app development. Within this layer, developers find a set of pre-built classes, libraries, and API's that are instrumental in creating feature-rich Android apps. These classes provide the necessary building blocks for various functions, making it easier to develop applications.
+        \item It includes services for managing activities, intents, notifications, and various system components.
+        \item Developers build their apps using these pre-defined frameworks. The services offered by the Application Framework are indispensable for developers when building and maintaining Android apps. They abstract complex functionality and provide a structured approach to app development.
+        \item By leveraging these services, developers can focus on implementing app-specific features and functionalities rather than reinventing the wheel for common tasks. This streamlines the development process, improves code consistency, and enhances the overall quality of Android applications.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{Platform Libraries}
+    \begin{itemize}
+        \item Platform Libraries encompass various libraries that offer reusable code components for developers. Platform Libraries are a critical part of the Android architecture, situated between the Application Framework and the Android Runtime. They are a collection of pre-built libraries that provide developers with reusable code components to speed up app development.
+        \item These libraries serve as building blocks that developers can integrate into their applications, saving them time and effort by avoiding the need to write complex code from scratch for common tasks.
+        \item These libraries cover a wide range of functionalities, including graphics rendering, database access, network communication, and more.
+        \item Developers leverage these libraries to simplify and accelerate app development. By providing pre-built and tested components, these libraries enable developers to focus on the core functionality and unique features of their applications
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{Linux Kernel}
+    \begin{itemize}
+        \item The Linux Kernel forms the core of the Android operating system. It serves as the bedrock upon which the entire Android operating system is built. It provides the essential infrastructure and services necessary for the functioning of Android devices.
+        \item The Linux Kernel acts as the central component of the Android operating system, responsible for managing and mediating interactions between the hardware components of the device and the software applications running on it.
+        \item When an application needs to access hardware resources like the display, camera, Bluetooth, audio, or memory, it communicates with the Linux Kernel, which in turn facilitates these interactions in a controlled and efficient manner.Android relies on Linux's robustness, stability, and multitasking capabilities as its foundation.
+        \item The Kernel provides a crucial layer of abstraction between the hardware and software components of the device. This abstraction shields application developers from the intricacies of hardware access.
+    \end{itemize}
+\end{itemize}
+
+
+
+\subsubsection{Separation of concerns}
+Separation of concerns is a design principle that ensures different aspects of an application are separated into distinct sections, each handling a specific concern. In Android architecture, this principle is applied as follows:
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[height=5cm]{layers.png}
+    \caption{The UI Layer, Domain Layer and Data Layer}
+    \label{fig:architecture} % Optional, for referencing the figure later in the text
+\end{figure}
+
+
+\begin{itemize}
+    \item \textbf{UI Layer (Presentation Layer)}
+    \begin{itemize}
+        \item The role of the UI is to display the application data on the screen and also to serve as the primary point of user interaction. Whenever the data changes, either due to user interaction (like pressing a button) or external input (like a network response), the UI should update to reflect those changes. Effectively, the UI is a visual representation of the application state as retrieved from the data layer.
+        \item The application data you get from the data layer is in a format that is different from the one you need to display. The UI layer is the pipeline that converts application data changes to a form that the UI can present and then displays it.
+    \end{itemize}
+    \begin{figure}[h]
+        \centering
+        \includegraphics[height=3cm]{ui-layer.png}
+        \caption{The UI layer's role in app architecture.}
+    \end{figure}
+
+    \item \textbf{Domain Layer}
+    \begin{itemize}
+        \item The domain layer is responsible for encapsulating complex business logic, or simple business logic that is reused by multiple ViewModels. This layer is optional because not all apps will have these requirements. 
+        \item It helps avoid code duplication, improve readability in classes that use domain layer classes, improves testability of the code etc.
+    \end{itemize}
+    \begin{figure}[h]
+        \centering
+        \includegraphics[height=5cm]{domain-layer.png}
+        \caption{TThe data layer's role in app architecture.}
+    \end{figure}
+    
+    \item \textbf{Data Layer (Model Layer)}
+    \begin{itemize}
+        \item While the UI layer contains UI-related state and UI logic, the data layer contains application data and business logic. The business logic is what gives value to your app—it's made of real-world business rules that determine how application data must be created, stored, and changed.
+        \item Components in this layer include repositories, data sources, and data access objects (DAOs). It abstracts data operations from the UI layer, ensuring that the data handling logic is separate from the presentation logic.
+        \item Examples include Room database entities and DAOs, Retrofit for network operations, and data repositories that centralize data management.
+    \end{itemize}
+    \begin{figure}[h]
+        \centering
+        \includegraphics[height=7cm]{data-layer.png}
+        \caption{TThe data layer's role in app architecture.}
+    \end{figure}
+\end{itemize}
+
+
+
+\subsubsection{Dependency Injection (DI)}
+Dependency Injection (DI) is a design pattern and a software development technique used to achieve the inversion of control (IoC) principle in object-oriented programming. It is a technique for controlling object dependencies and allowing the development of more tested, manageable, and modular code. Instead of building dependencies into an object from scratch, DI involves giving them from the outside.
+
+\begin{itemize}
+    \item \textbf{IoC: Inversion of Control}
+    \begin{itemize}
+        \item IoC, the basic idea behind DI, refers to the inversion or transfer of control over the genesis and management of object dependencies from the object itself to an external entity.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{Dependencies as Parameters}
+    \begin{itemize}
+        \item Dependencies are introduced to an object in DI through its constructor, methods, or properties (constructor injection, method injection, and property injection).
+        \item ii.	Dependencies are "injected" into the object from the outside rather than being created by or under the control of the object.
+    \end{itemize}
+\end{itemize}
+    \begin{figure}[h]
+        \centering
+        \includegraphics[height=5cm]{car-engine-di.png}
+        \caption{An example of DI, where Car depends on Engine, which is passed to it as a parameter seperately.}
+    \end{figure}
+
+\subsubsection{Testing in Android}
+
+Testing is a crucial aspect of Android development, ensuring that applications are robust, reliable, and free of critical bugs. Android testing encompasses various types of tests, each serving a specific purpose in the development lifecycle. For my tasks I focused on implementation tests (Unit Tests) and the tools commonly used for these tests: JUnit, MockK, and Mockito.
+\newline
+
+\noindent
+Testing offers the following advantages:
+\begin{itemize}
+    \item Rapid feedback on failures.
+    \item Early failure detection in the development cycle.
+    \item Safer code refactoring, allowing you to optimize code without worrying about regressions.
+    \item Stable development velocity, helping you minimize technical debt.
+\end{itemize}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[height=10cm]{tests1.png}
+    \caption{Different types of tests depending on where they run.}
+    \label{fig:architecture} % Optional, for referencing the figure later in the text
+\end{figure}
+\newpage
+
+\begin{itemize}
+    \item \textbf{Implementation Tests (Unit Tests)}
+    \begin{itemize}
+        \item Implementation tests, also known as unit tests, are designed to validate individual components of an application in isolation. These tests ensure that the core functionality of each component behaves as expected.
+        \item These tests focus on the correctness of the logic and functionality within specific units of code, such as methods or classes. They are crucial for identifying and fixing bugs early in the development process.
+        \item By running implementation tests frequently, developers can maintain a high level of code quality and reliability throughout the development cycle.
+    \end{itemize}
+
+    \item \textbf{JUnit}
+    \begin{itemize}
+        \item JUnit is a widely-used testing framework for Java that provides a foundation for writing and running unit tests. It is integral to Android development for creating test cases and managing test execution.
+        \item JUnit allows developers to create test classes and methods annotated with `@Test` to define test cases. It provides assertions to verify expected outcomes and facilitate automated testing.
+            \begin{figure}[h]
+        \centering
+        \includegraphics[height=4cm]{junit-test.png}
+        \caption{The JUnit test method attempts to verify isValidEmail\(\),which is a method within the app.}
+    \end{figure}
+    \end{itemize}
+
+    \item \textbf{MockK}
+    \begin{itemize}
+        \item MockK is a modern mocking library designed for Kotlin, offering a range of features to create and manage mock objects. It simplifies the process of isolating components under test by creating mock implementations of dependencies.
+        \item MockK provides powerful capabilities such as mocking final classes, static methods, and coroutines, making it highly suitable for testing Kotlin code.
+        \item It integrates seamlessly with JUnit and other testing frameworks, allowing developers to write concise and effective tests for Kotlin applications.
+    \end{itemize}
+
+    \begin{verbatim}
+        val car = mockk<Car>()
+        every { car.drive(Direction.NORTH) } returns Outcome.OK
+        car.drive(Direction.NORTH) // returns OK
+        verify { car.drive(Direction.NORTH) }
+        confirmVerified(car)
+    \end{verbatim}
+
+    \item \textbf{Mockito}
+    \begin{itemize}
+        \item Mockito is a popular mocking framework for Java that helps in creating mock objects for unit testing. It allows developers to simulate the behavior of complex dependencies and isolate the component being tested.
+        \item Mockito provides a simple API for creating mocks, stubs, and spies, and for verifying interactions between components. It is widely used in Android development to test code that interacts with external services or components.
+        \item While primarily used with Java, Mockito also supports Kotlin, though it may require additional configuration and setup.
+    \end{itemize}
+    \begin{figure}[h]
+        \centering
+        \includegraphics[height=7cm]{mockito.png}
+        \caption{A Unit Test that mocks the Context object using Mockito.}
+        \label{fig:architecture} % Optional, for referencing the figure later in the text
+\end{figure}
+\end{itemize}
+
+\noindent
+\subsubsection{Other development tools provided by Android Studio}
+Android Studio provides a wide range of tools and capabilities for testing that make the procedure easier. A few of them are as mentioned below:
+
+\begin{itemize}
+    \item \textbf{Test Grouping:} You can group your tests into different categories and choose which particular tests or test suites to execute by using Android Studio. When you have a sizable codebase with a lot of tests, this capability comes in extremely handy.
+    
+    \item \textbf{Support for Multiple Devices and Emulators: } Running tests simultaneously on a variety of devices and emulators is supported by Android Studio. You are able to test your application using different Android versions, screen sizes, and configurations thanks to this feature. This helps ensure that the application runs correctly on a variety of devices with different configurations.
+    
+    \item \textbf{Test Report Generation:} To assist you in analyzing the outcomes of your test runs, Android Studio can produce thorough test reports. These reports include data on code coverage, failure stack traces, and test execution times, among other things. You may create HTML test reports that offer a thorough analysis of the state of your test suite and point out any problems. You can identify untested code routes by evaluating the percentage of your code that is covered by your tests using code coverage reports.
+    
+    \item \textbf{Debugging Support:} For testing, Android Studio provides powerful debugging tools. Just like you would with application code, you may set breakpoints, check variables, and walk through test code. 
+    
+    \item \textbf{Extensive Testing Frameworks and Libraries:} 
+    \begin{itemize}
+        \item JUnit, Espresso, and Mockito, to mention a few, are just a few of the many testing libraries and frameworks that Android Studio supports. You can select the testing tools that most closely match your interests and needs.
+        
+        \item Espresso is a popular tool for UI testing whereas JUnit is the go-to solution for doing unit tests in Android.
+        
+        \item A well-liked framework called Mockito makes it easier to test classes with dependencies by generating mock objects.
+    \end{itemize}
+    
+    \item \textbf{Coverage and Profiling Tools: }
+    \begin{itemize}
+        \item Android Studio provides tools for code coverage analysis and performance profiling, helping you identify bottlenecks and areas of improvement in your tests and application code.
+        \item Profiling tools allow you to analyze the performance of your tests and identify areas where optimizations can be made
+        \begin{figure}[h]
+            \includegraphics[height=3.5cm]{touch.png}
+            \caption{Output of the Profiler when a touch input is detected.}
+        \end{figure}
+        \begin{figure}[h]
+            \centering
+            \includegraphics[height=3.5cm]{speech.png}
+            \caption{Output of the Profiler when a TTS was triggered.}
+        \end{figure}
+    \end{itemize}
+\end{itemize}
+
+
+
+\subsection{Problem Statement}
+\noindent 
+To demonstrate the application of HMI principles and proficiency in Android development by creating a comprehensive Android application using Jetpack Compose, incorporating real-world usage scenarios, and delivering an intuitive user experience with tools like Android Studio, Kotlin, and Jetpack Compose. The challenge is to develop a reliable, user-centric app that showcases both technical skills and an understanding of effective HMI design with additional focus on accessibility. Additionally, to enhance the robustness and reliability of a live Visteon client project by writing Implementation tests (Unit tests) and increasing code coverage using tools like JUnit, MockK, and Mockito. Additionally, To build the UI for one of the screens in the client's cluster application. The goal is to ensure high-quality software that meets Visteon's client requirements.
+
+
+
+\subsection{Objectives}
+
+\begin{itemize}
+    \item Utilize Android Studio, Kotlin, and Jetpack Compose to build a fully functional recipe application and incorporate real-world usage scenarios to ensure the application meets practical needs and delivers an intuitive user experience.
+    
+    \item Apply HMI principles to design and implement a user-friendly interface that enhances the overall user experience.
+    
+    \item Demonstrate an understanding of effective HMI design by integrating user-centered features and functionalities into the recipe application.
+    
+    \item Utilize Jetpack Compose to create responsive, visually appealing, and interactive UI elements, and to create one of the screens for the client's cluster application.
+    
+    \item Write and execute unit tests for the recipe application to ensure robustness and reliability.
+    
+    \item Use automation testing frameworks like JUnit, MockK, and Mockito to increase code coverage and identify potential issues.
+    
+    \item Apply unit testing techniques to a live Visteon client project to enhance its robustness and reliability and increase the overall code coverage to ensure the software meets high-quality standards and Visteon's client requirements.
+    
+    \item Ensure that both the application and the client project are of high quality by adhering to best practices in software development and testing.
+
+\end{itemize}
+
+
+
+\subsection{Hungr: An Android Application using Jetpack Compose}
+
+\noindent The proposed Android Application is a modern and user-friendly Recipe application designed to help users discover, browse, and manage recipes effortlessly. Built using Jetpack Compose and MVVM architecture, the app provides an intuitive interface and robust functionality for exploring a wide variety of recipes based on categories, dietary preferences, and search queries.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[height=10cm]{Full.png}
+    \caption{Left: Home Screen of the app; Center: Speech input prompt when FAB is clicked; Right: Details screen for recipes.}
+\end{figure}
+
+\subsubsection {Features}
+\begin{itemize}
+    \item Dynamic Greeting
+    \item Recipe Browsing
+    \item Search Functionality
+    \item Category Filtering
+    \item Dietary Filters
+    \item Recipe Details
+    \item Speech Enables Search and Category Filtering
+    \item Responsive Design
+\end{itemize}
+
+\begin{enumerate}
+    \item \textbf{Dynamic Greeting}
+    \begin{itemize}
+        \item \textbf{Purpose: }To create a personalized and engaging user experience.
+        \item \textbf{Functionality: }Displays a greeting message tailored to the time of day (e.g., "Rise and shine, breakfast awaits!" or "Fuel up for the afternoon!"). This message is dynamically updated based on the current time, adding a personal and fun touch to the app. This helped me understand how to use the Calendar library to dynamically set Text composable based on the hour of the day. A unit test was also written to verify this.
+        \begin{figure}[h]
+            \centering
+            \includegraphics[height=8cm]{Greeting.png}
+            \caption{Dynamic Greeting as shown during the afternoon.}
+        \end{figure}
+    \end{itemize}
+    \item \textbf{Recipe Browsing}
+    \begin{itemize}
+        \item \textbf{Purpose: }To allow users to explore a diverse collection of recipes easily.
+        \item \textbf{Functionality: }Presents recipes in a vertical grid layout, showcasing each recipe with a card that includes essential details such as the recipe name and an image. Users can scroll through this grid to discover new recipes. A LazyVerticalGrid was used to create this, which means the card contents will not render until they come in view.
+        \begin{figure}[h]
+            \centering
+            % First image
+            \begin{minipage}[b]{0.45\textwidth}
+                \centering
+                \includegraphics[height=8cm]{Recipe Browsing.png}
+                \caption{LazyVerticalGrid to display the recipes.}
+            \end{minipage}
+            \hspace{0.05\textwidth} % Add some horizontal space between the images
+            % Second image
+            \begin{minipage}[b]{0.45\textwidth}
+                \centering
+                \includegraphics[height=8cm]{Search .png}
+                \caption{Search Functionality on the Recipe App.}
+            \end{minipage}
+        \end{figure}
+    \end{itemize}
+
+    \item \textbf{Search Functionality}
+    \begin{itemize}
+        \item \textbf{Purpose: }To enable users to find recipes based on the recipe title.
+        \item \textbf{Functionality: }Provides a search bar where users can enter keywords to search for recipes by name or ingredient. The search functions by creating a parameter using remember, and calling a function whenever the search query changes, which sets the new search query inside the viewmodel and updates the currently displayed recipes accordingly. The UI for the search bar includes a text field, with various focus states and borders set to transparent.
+    \end{itemize}
+
+    \item \textbf{Filtering based on Category and Dietary requirements}
+    \begin{itemize}
+        \item \textbf{Purpose: }To help users narrow down recipe options by specific categories and to accommodate users' dietary preferences and restrictions.
+        \item \textbf{Functionality: }Includes a horizontal scrollable Row, containing FilterChips with categories such as Breakfast, Main Course, Dessert, and Snack. Users can tap on these categories to view recipes related to their selected category. The app also offers FilterChips for vegetarian and non-vegetarian options. Users can select these filters to view recipes that match their dietary choices.
+        \begin{figure}[h]
+            \centering
+            \includegraphics[height=10cm]{categories.png}
+            \caption{Filter Chips to allow filtering based on Categories and Dietary requirements.}
+        \end{figure}
+    \end{itemize}
+
+    \item \textbf{Voice Command Integration}
+    \begin{itemize}
+        \item \textbf{Purpose: }To provide hands-free interaction and enhance accessibility.
+        \item \textbf{Functionality: }Utilizes Android’s Speech Recognition Intent to interpret voice commands. Users can speak commands like “Search Pasta”, “Breakfast”, "Search all" or "Favorites" to apply filters, search for recipes, or navigate the app. The main idea behind implementing a voice search functionality was to lay emphasis on the focus towards making the app accessible to everyone especially the ones with motor and visual impairments.
+    \end{itemize}
+    \begin{figure}[h]
+        \centering
+        \includegraphics[height=7cm]{speech2.png}
+        \caption{Ability to switch categories and search using voice commands.}
+    \end{figure}
+\end{enumerate}
+
+\subsubsection{Results}
+\noindent The Android Recipe App uses modern technologies like Jetpack Compose, Kotlin, and Material 3 to deliver an engaging Human-Machine Interface (HMI) optimized for recipe discovery and management. The app provides a seamless user experience with a visually appealing UI, integrating dynamic features such as category filtering, recipe search, and navigation.
+
+By incorporating Android's Speech Recognition API, the app offers both text and voice search capabilities, allowing users to find recipes quickly through intuitive voice commands or traditional text input. Built on a Model-View-ViewModel (MVVM) architecture, the application ensures a clean separation of concerns, enhancing code maintainability and scalability.
+
+The HMI design is focused on user-friendliness, featuring touch-interactive components like filter chips for categories and dietary preferences, along with a bottom navigation bar for smooth transitions between screens. Users can easily browse and filter recipes by categories such as "Breakfast," "Lunch," and "Desserts," or dietary options like vegetarian and non-vegetarian, providing a personalized and engaging experience.
+
+Overall, the recipe app demonstrates the integration of modern Android development techniques and HMI design principles to create a responsive and intuitive platform for exploring, searching, and managing recipes effectively.
+
+
+
+
+
+
+
+\subsection{Visteon Client's Live Project}
+
+The objective was to develop the user interface for a client’s cluster application screen using Jetpack Compose. This involved utilizing LazyColumn, Box layouts, and other fundamental components of Jetpack Compose to strategically position items across the screen for an optimal user experience.
+
+Additionally, I was responsible for implementing  unit tests to ensure the robustness and reliability of the code and make the development process as efficient as possible. I developed unit tests for various use cases using JUnit, MockK, and Mockito, verifying the functionality and stability of the application.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[height=7cm]{demo_screen.png}
+    \caption{Mock-up of the actual screen that was implemented for the client.}
+\end{figure}
+
+\subsubsection{Composables and other components used for the screen}
+Composables are the fundamental building blocks of a UI in Jetpack Compose, representing reusable functions that define and render the user interface components declaratively.
+\newpage
+
+\begin{enumerate}
+    \item \textbf{LazyVerticalColumn: }
+    \begin{itemize}
+        \item \textbf{Purpose: }A LazyColumn in Jetpack Compose is a highly efficient, vertically scrolling list that only renders the items currently visible on the screen. Unlike traditional Column components, which load all of their children at once, LazyColumn dynamically loads and disposes of items as the user scrolls.
+        \item \textbf{Functionality: }The main component of the screen was a vertically scrollable list and hence a LazyVerticalColumn was used to efficiently implement it, in a way that minimized memmory usage and imcreased efficiency. The currently selected item in the list was also highlighted which was implemented using an appropriate onClick function for the items inside the Column.
+    \end{itemize}
+
+    \item \textbf{Box: } \begin{itemize} \item \textbf{Purpose: }A Box in Jetpack Compose is a layout that allows stacking of multiple composables on top of each other. It positions its children relative to its boundaries, which makes it a flexible choice for placing UI elements at specific positions on the screen, such as aligning items to the top, bottom, start, end, or center.
+    \item \textbf{Functionality: }In the cluster screen application, a Box was used to arrange several indicators like the parking and speed indicators at specific positions, such as the bottom center and end center, respectively. The Box layout allowed precise control over the positioning of these elements, ensuring a clear and intuitive display for the user. \end{itemize}
+
+    \item \textbf{Text: } \begin{itemize} 
+    \item \textbf{Purpose: }The Text composable in Jetpack Compose is a basic building block used to display text on the screen. It offers customization options for styling, including font size, weight, color, alignment, and more, making it versatile for various text display needs.
+    \item \textbf{Functionality: }In the cluster screen application, Text was used to display information such as speed, list items and status indicators. The text's style and alignment were customized to match the overall design requirements, ensuring readability and consistency within the UI. \end{itemize}
+
+    \item \textbf{Brush: } \begin{itemize} 
+    \item \textbf{Purpose: }The Brush in Jetpack Compose is a powerful tool used to create gradients and patterns to fill shapes or backgrounds. It provides various types of brushes like linear, radial, and sweep, allowing developers to create visually appealing UI elements. 
+    \item \textbf{Functionality: }A Brush was used to create a gradient background at the bottom center of the cluster screen, positioned behind the speed indicators. This was done to suit the clients needs as mentioned in their specifications.\end{itemize}
+\end{enumerate}
+
+\subsubsection{Unit Testing}
+Unit testing is a crucial software development practice that involves testing individual components or functions of an application in isolation to ensure they perform as expected. The main objective is to identify and fix bugs early in the development cycle, improving code quality and reliability.
+
+\noindent \textbf{Key Concepts}
+\begin{itemize}
+    \item \textbf{Test Doubles: }
+    Test doubles are objects or components used in place of real ones during testing to simulate the behavior of complex dependencies. They help isolate the unit being tested and control its environment. Common types include:
+    \begin{itemize}
+        \item \textbf{Mocks:} Used to verify interactions between components.
+        \item \textbf{Stubs:} Provide predefined responses to method calls.
+    \end{itemize}
+
+    \item \textbf{JUnit:} JUnit is a widely used testing framework for Kotlin and Java applications. It provides annotations such as @Test to define test methods, set up and tear down operations, and assert conditions. JUnit helps automate the testing process and integrate tests into the build pipeline.
+
+    \item \textbf{MockK:} MockK is a modern mocking library for Kotlin, designed to work seamlessly with Kotlin's features. It provides capabilities to create mocks \& stubs, making it easier to write unit tests for Kotlin applications. MockK supports advanced mocking features, such as handling coroutines and verifying interactions.
+
+    \item \textbf{Mockito:} Mockito is a popular mocking framework for Java. It allows for the creation of mock objects and verification of interactions. Mockito’s fluent API simplifies the process of setting up expectations and verifying behavior, making it a valuable tool for testing Java-based applications.
+\end{itemize}
+
+\subsubsection{Results}
+\begin{figure}[h]
+    \centering
+    \includegraphics[height=8cm]{tests.png}
+    \caption{Left: Test Coverage before the tests; Right: Test coverage after the tests. The file names have been redacted for privacy reasons.}
+\end{figure}
+Using Compose, I successfully implemented the required client screen while gaining a deeper understanding of various composable tools and techniques. In addition, I expanded my skills in unit testing, learning to use JUnit for writing effective tests and leveraging MockK and Mockito for creating test doubles. By applying these skills, I was able to increase the code coverage of the client project's domain module by 28\% for methods and 22\% for lines, ensuring greater reliability and robustness of the application.
+
+
+\subsection{Overall Results}
+During the internship, two key projects were developed using Jetpack Compose. The first was a recipe application that demonstrated advanced UI components, including dynamic greetings, search-enabled category filtering, and seamless recipe navigation. Jetpack Compose's powerful features, such as LazyVerticalColumn for efficient scrolling, custom gradients, and composables for dynamic UI elements, were utilized to create a user-friendly interface that enhances the overall user experience. This project enabled the implementation of complex state management and responsive design principles effectively.
+
+For the client project, the task involved building a cluster screen application with a focus on UI design using Jetpack Compose. Several composable elements, such as Box layouts and Brush gradients, were employed to create intuitive indicators for speed and parking status. In addition, comprehensive unit tests were written using JUnit, MockK, and Mockito, resulting in a 28\% increase in code coverage for methods and a 22\% increase for lines in the domain module. These efforts ensured that the application adhered to the client’s high standards for quality and reliability.
+
+Collectively, these projects strengthened the understanding of modern Android development tools and techniques, contributing to the creation of scalable, efficient, and well-tested applications.
+
+
+
+\newpage

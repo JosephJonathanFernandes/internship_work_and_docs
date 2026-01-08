@@ -1,0 +1,61 @@
+\begin{center}
+\section{\textbf{IMPEDIMENTS/DIFFICULTIES FACED DURING INTERNSHIP WORK}}
+\end{center}
+
+\begin{enumerate}
+     \item \textbf{Mocking Error}\\
+        \textbf{\textit{Error: Method putExtra in android.content.Intent not mocked}}
+
+        \noindent In Android, Intent is a fundamental class used to navigate between components, such as activities or services. The putExtra() method is used to attach additional data (key-value pairs) to an intent.
+        \noindent The error arises because putExtra() is part of the Android SDK, which is not directly available in a standard JVM testing environment. Local unit tests run on the JVM without the Android operating system, so any Android-specific methods or classes need to be mocked to simulate their behavior.
+        
+
+        \textbf{Solution}
+
+        \noindent Initially, the most straightforward approach to resolve the error was to mock the Intent object and stub its putExtra method to always return a default value. However, despite numerous attempts, this method did not fix the error. I used the MockK tool to mock the Intent object, but it was ineffective. After reviewing several discussion threads online, I switched to using Mockito for mocking, but this also failed to resolve the issue.
+        
+        Then, I learned about the relaxed parameter, which, when set to true, allows all methods in the mocked object to return default values without needing explicit stubbing. Unfortunately, this approach was also unsuccessful.
+        
+        I then consulted with a senior engineer working remotely, who suggested adding the following block of code inside the android block of the build.gradle.kts file of the project module:
+        
+        \begin{verbatim}
+        testOptions {
+            unitTests.returnDefaultValues = true
+        }
+        
+        \end{verbatim}
+        This solution finally resolved the error because it instructs the testing framework to automatically return default values for any unmocked method calls or objects encountered during test execution.
+
+    \item \textbf{Coroutines timing out}\\
+        \textbf{\textit{Error: After waiting for 60000 ms, the test coroutine is not completing.}}
+
+        \noindent The test case I was writing involved multiple MutableSharedFlow instances waiting for values to be emitted. However, the emitted values were not being collected or updated as expected, causing the shared flows to wait indefinitely and ultimately leading to a timeout.
+
+        Upon investigation, I discovered that MutableSharedFlow does not inherently retain any previously emitted values, meaning it does not hold the latest state. As a cold flow, it only delivers data to collectors that are active when the value is emitted. In the test, this behavior caused issues, as coroutines were running on independent threads, and the test could complete prematurely without the values being properly collected. 
+
+        \textbf{Solution}
+
+        \noindent To address this, I implemented two key changes:
+        \begin{itemize}
+            \item \textbf{Replay Value:} I set the replay value of the MutableSharedFlow to 1, allowing it to store the most recent emitted value. This change ensured that the emitted values would be available to any new collectors, thus preventing the timeout.
+            \begin{verbatim}
+                val sharedFlow = MutableSharedFlow<Int>(replay = 1)
+            \end{verbatim}
+            
+            \item \textbf{Starting a Job for Collection:} I also started a job at the beginning of the test to trigger the collection of the states. This guaranteed that collectors were ready to receive the emitted values as soon as they became available.
+            \begin{verbatim}
+                // Inside the test
+                val job = launch {
+                    sharedFlow.first()
+                }
+                
+                // Emit values to the SharedFlow
+                sharedFlow.emit(value)
+    
+                // ...
+    
+                job.cancel()
+            \end{verbatim}
+        \end{itemize}
+\end{enumerate}
+\newpage
