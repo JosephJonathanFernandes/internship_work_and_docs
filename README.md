@@ -12,7 +12,7 @@ automotive CAN communication and AUTOSAR-style diagnostic workflows.
 | `report/` | Final internship report, report parts, weekly diary PDFs, report format, and supporting images |
 | `feedback forms/` | Industry and student internship feedback forms in PDF and DOCX format |
 | `internship_ppt.pptx` | Internship presentation |
-| `deeptej/` | Additional internship report sources and final PDFs |
+| `deeptej/` | Additional internship report sources and final PDFs of seniors from Visteon |
 
 ## CAN and AUTOSAR simulation
 
@@ -49,4 +49,4 @@ The primary report files are available under `report/`:
 - `report/parts/`
 
 The `deeptej/reports final/` directory also contains the final internship report,
-weekly activity diary, and declaration example.
+weekly activity diary, and declaration examples from seniors of Visteon.
